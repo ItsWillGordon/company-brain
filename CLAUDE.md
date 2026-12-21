@@ -2,7 +2,7 @@
 
 Claude Code reads this file at the start of every session in this repo. It is short on purpose. Everyone on the team gets the same rules by pulling the repo.
 
-This is a template. The company in it, Northfield Studio, is made up: six people, a design studio, demo notes under `notes/`.
+This is an example. The company in it, Northfield Studio, is made up: six people, a design studio, demo notes under `notes/`.
 
 ## 1. Drafts only
 

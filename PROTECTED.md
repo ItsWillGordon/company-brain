@@ -7,7 +7,7 @@ Paths only a person may change, through a pull request another person reviews. T
 | `CLAUDE.md`, `PROTECTED.md` | The rules. A night job must not be able to edit the rules it runs under. |
 | `.claude/**` | The permission and hook settings, and the shared skills. One wrong line in the settings can allow a send tool, and a changed skill changes everyone's sessions. |
 | `.githooks/**`, `hooks/**`, `gates/**`, `scripts/**` | The checks. Editing them is how you would turn them off. |
-| `tools/**`, `.mcp.example.json` | The capability list and the templates every new machine is set up from. |
+| `tools/**`, `.mcp.example.json` | The capability list and the example files every new machine is set up from. |
 | `evals/**`, `tests/**`, `docs/**` | The measures a change is judged by, and the instructions people follow. |
 | `night/run.sh`, `night/lib/**`, `night/night-rules.md`, `night/launchd/**`, `night/cron.example` | The night runner and the rules it is given. |
 | `night/jobs/**` | The job prompts. A night job doesn't get to write tomorrow's instructions. |
@@ -24,4 +24,4 @@ Paths only a person may change, through a pull request another person reviews. T
 
 ## What a night job may write
 
-Whatever its own `allowed_paths` names. In this template: `notes/**` for the link fixer and `night/reports/**` for the weekly digest. The runner itself adds `night/ledger/**` and `derived/usage.json` in the digest pull request.
+Whatever its own `allowed_paths` names. In this example: `notes/**` for the link fixer and `night/reports/**` for the weekly digest. The runner itself adds `night/ledger/**` and `derived/usage.json` in the digest pull request.

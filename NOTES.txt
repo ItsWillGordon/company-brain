@@ -79,7 +79,7 @@ Found on the way:
 
 December 21, 2026
 -----------------
-Cutting this template out of the working repo, and writing tests that run the
+Cutting this example out of the working repo, and writing tests that run the
 runner against a stand-in claude command and a local bare remote.
 
 First pass:

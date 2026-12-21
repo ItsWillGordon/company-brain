@@ -38,6 +38,6 @@ Run the night runner as a dedicated OS user, or in a container, with nothing els
 - **It does not stop a job with web tools from leaking what it can read.** A job that fetches pages can put anything it has read into an address it fetches. Reads are meant to stay inside the job's worktree, which holds the whole repo, notes included. Keep `web: true` for jobs that need it, and keep anything you could not afford to leak out of the repo.
 - **The secret scan matches patterns.** It catches `password: ...` and key-shaped lines. It will not notice a bare token pasted into a sentence.
 - **Branch protection and secret scanning** are settings on your git host. Until `main` is protected there, a person with push rights can still skip everything above. The hooks only run on machines where `git config core.hooksPath .githooks` has been run.
-- **A quarantine step for web content** and **a fetch allow-list** were part of the design this template came from. Neither is built here.
+- **A quarantine step for web content** and **a fetch allow-list** were part of the design this repo came from. Neither is built here.
 - **Laptop baseline and offboarding** are people processes. [setup.md](setup.md) has the short version.
 - **The Bash hook is a seatbelt.** [deny-rules.md](deny-rules.md) lists exactly what it catches and what it doesn't.

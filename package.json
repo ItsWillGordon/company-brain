@@ -2,7 +2,7 @@
   "name": "company-brain",
   "version": "1.0.0",
   "private": true,
-  "description": "Template for running Claude Code across a small team from one shared git repo",
+  "description": "A working example of running Claude Code across a small team from one shared git repo",
   "type": "module",
   "license": "UNLICENSED",
   "engines": {

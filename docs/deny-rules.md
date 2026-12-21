@@ -8,7 +8,7 @@ A connector's tool names start with the name it is registered under. If each per
 
 ## Check it
 
-The three `mcp__...` entries in the template are examples. Every person does this once, and again whenever a connector is added or reinstalled:
+The three `mcp__...` entries in this repo are examples. Every person does this once, and again whenever a connector is added or reinstalled:
 
 1. Start Claude Code in the repo and ask it to list every tool it has, with full names.
 2. For each tool that sends, posts, publishes, deletes or writes to an outside system, make sure its exact name is in `permissions.deny`. Look for variants too: a "schedule" tool sends later, and a general "run action" tool may be able to do anything.

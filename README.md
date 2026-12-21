@@ -1,12 +1,12 @@
-# Claude Code for teams: a shared company brain template
+# Claude Code for teams: a shared company brain
 
-A template for running Claude Code across a small team from one git repo, with shared Claude Code skills, a CLAUDE.md, Claude Code hooks and a human approval gate, plus a night runner that drafts work as pull requests for a person to review.
+A working example of running Claude Code across a small team from one git repo, with shared Claude Code skills, a CLAUDE.md, Claude Code hooks and a human approval gate, plus a night runner that drafts work as pull requests for a person to review.
 
 ![Claude Code for teams diagram: people with their own logins share one repo, every change passes an approval gate before main, and a night runner opens pull requests a person reviews](docs/img/overview.svg)
 
 When a team starts using Claude Code, each person ends up with their own prompts, their own skills and their own idea of what the AI may send. This repo puts all of that in git. A `git pull` gives everyone the same skills and rules, and a change to either is a pull request. Anything addressed to someone outside the team stops at a draft that a person reads and sends.
 
-The company in the template, Northfield Studio, is a six-person design studio with a few dozen demo notes. Northfield Studio is fictional. Any resemblance to a real business is a coincidence. The machinery around it comes from a repo I built to run AI work at a small company. The companion app that draws the knowledge graph is [company-brain-dashboard](https://github.com/ItsWillGordon/company-brain-dashboard).
+The company in the example, Northfield Studio, is a six-person design studio with a few dozen demo notes. Northfield Studio is fictional. Any resemblance to a real business is a coincidence. The machinery around it comes from a repo I built to run AI work at a small company. The companion app that draws the knowledge graph is [company-brain-dashboard](https://github.com/ItsWillGordon/company-brain-dashboard).
 
 ## Try it in two minutes
 
@@ -68,7 +68,7 @@ node --test tests/*.test.mjs
 
 ## Why it exists
 
-A small team gets uneven results from AI when every person sets it up alone. The good prompt lives on one laptop, the rule about never emailing a customer lives in someone's head, and nobody can say what ran overnight. Marketing teams running AI agents hit this early, and that is the kind of team this was built for. I wanted one copy of the setup, versioned and reviewed like the rest of a team's shared work. I also wanted the rule that a person approves anything outbound to be enforced by settings and scripts, so it doesn't depend on a prompt being obeyed.
+A small team gets uneven results from AI when every person sets it up alone. The good prompt lives on one laptop, the rule about never emailing a customer lives in someone's head, and nobody can say what ran overnight. A marketing team running AI agents hits this early. I wanted one copy of the setup, versioned and reviewed like the rest of a team's shared work. I also wanted the rule that a person approves anything outbound to be enforced by settings and scripts, so it doesn't depend on a prompt being obeyed.
 
 ## Shared skills, CLAUDE.md and hooks: how it works
 
@@ -89,14 +89,16 @@ Nobody shares a login. Logins, connector sign-ins and the capability mapping sta
 
 ## Security model
 
-A person is the last step on every path out: an unattended change arrives as a pull request, and an outbound message stops at a draft. A night job works in a throwaway worktree, the gate that judges it runs from a locked copy of the scripts, and only the one commit the gate judged is pushed, so the ways a job could rewrite the rules or the checks that the tests try all end with nothing pushed. None of this is a sandbox: a job that can start a detached process, or that is given web tools, is outside what the runner can contain. [docs/security-model.md](docs/security-model.md) lists what the code does and what it cannot, and says to run it as a dedicated OS user or in a container.
+A person is the last step on every path out: an unattended change arrives as a pull request, and an outbound message stops at a draft. A night job works in a throwaway worktree, the gate that judges it runs from a locked copy of the scripts, and only the one commit the gate judged is pushed. The tests try the ways a job could rewrite the rules or the checks, and each one ends with nothing pushed. None of this is a sandbox: a job that can start a detached process, or that is given web tools, is outside what the runner can contain. [docs/security-model.md](docs/security-model.md) lists what the code does and what it cannot, and says to run it as a dedicated OS user or in a container.
 
 ## Claude Code team setup
 
 [docs/setup.md](docs/setup.md) is the checklist for the owner and for each person. [docs/night-runner.md](docs/night-runner.md) covers the runner, the schedule and every setting. The short version:
 
-1. Copy the template to a private repo and protect `main` on your git host. That setting is the control that counts. The hooks here are a second line.
-2. Replace `CLAUDE.md`, `notes/`, `departments.yaml` and the small skills with your own.
+The source is published to be read, so ask me before using it. These steps describe how a setup like this is put together.
+
+1. A setup like this lives in a private repo with `main` protected on the git host. That setting is the control that counts. The hooks here are a second line.
+2. `CLAUDE.md`, `notes/`, `departments.yaml` and the skills hold the team's own content. The ones here are demo content.
 3. Each person clones, runs `git config core.hooksPath .githooks`, and copies `tools/tools.local.example.yaml` and `.mcp.example.json` to their local names. Using the same connector names on every machine is what makes one deny list work for everyone.
 4. Add your remote to `.allowed-remotes`. Until you do, the hook blocks every push.
 5. For the night runner, use a dedicated OS user with its own Claude Code login and a repo-scoped token. Do a dry run, then one supervised night.
@@ -105,7 +107,7 @@ A person is the last step on every path out: an unattended change arrives as a p
 
 [NOTES.txt](NOTES.txt) has the longer list. These mattered most.
 
-- **The first runner pushed to main.** It committed its morning digest straight to `main` and fell back to a force push when a branch already existed. Both are gone, and a test checks that `main` never moves.
+- **The first runner script pushed to main.** It was written to commit its morning digest straight to `main` and to fall back to a force push when a branch already existed. Both are gone, and a test checks that `main` never moves.
 - **A job could switch off its own gate.** The gate, the hooks and the helper scripts all ran from the same folder the job was editing. Two more reviews then got past the redesign, through a planted `.git` folder and a file name git quotes. The tests now play each of those.
 - **Stock macOS bash broke it.** The script used bash 4 syntax, and launchd runs `/bin/bash`, which is 3.2.
 - **Four copies of the protected list disagreed.** One guarded a file that didn't exist and left out `CLAUDE.md`. There is one list now.
@@ -129,7 +131,7 @@ The suite needs no network, no login and no model. The runner tests run `night/r
 - The secret scan catches patterns such as `password: ...`. It does not catch a bare token.
 - Branch protection is a setting on your git host. Hooks only run where someone turned them on.
 
-This project isn't affiliated with Anthropic. "Claude" and "Claude Code" are their trademarks.
+This project isn't affiliated with Anthropic or GitHub. "Claude", "Claude Code" and "GitHub" are their trademarks.
 
 ## How I built this
 

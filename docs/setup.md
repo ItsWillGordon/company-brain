@@ -2,7 +2,7 @@
 
 ## Once, by whoever owns the repo
 
-1. Copy this template into a private repo and make the first push. Replace the demo notes, `departments.yaml` and the three small skills with your own.
+1. A setup like this starts as a private repo. Your own notes, `departments.yaml` and skills take the place of the demo ones.
 2. Rewrite `CLAUDE.md` for your company. Keep it short: it is read at the start of every session.
 3. On your git host, protect `main`: no direct pushes, no force pushes, one review required. Turn on secret scanning if your plan has it. This is the control everything else leans on.
 4. Add the repo's remote to `.allowed-remotes`.
