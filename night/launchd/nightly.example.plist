@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs the night runner at 03:00 on a Mac that stays on.
+
+  1. Replace every /path/to/company-brain and /path/to/home below.
+  2. Check PATH: it must include node, git, gh and claude. Claude Code usually
+     installs to ~/.local/bin. Run "which claude node gh" and add what is missing.
+  3. Save as ~/Library/LaunchAgents/com.example.company-brain.night.plist
+  4. launchctl load ~/Library/LaunchAgents/com.example.company-brain.night.plist
+  5. Try it once by hand: launchctl start com.example.company-brain.night
+
+  This is a LaunchAgent, so it runs inside that user's login session. The
+  Claude Code and gh logins live in that user's keychain, which is only
+  unlocked while the user is logged in. Leave the runner's user logged in.
+  A LaunchDaemon, or a run over ssh, will not find the logins.
+
+  To stop the schedule: launchctl unload the same file.
+  To pause the runner from any machine: commit a file named night/OFF.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.company-brain.night</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/path/to/company-brain/night/run.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/path/to/company-brain</string>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+  <key>KeepAlive</key>
+  <false/>
+
+  <!-- Machine-local log. It is git-ignored. -->
+  <key>StandardOutPath</key>
+  <string>/path/to/company-brain/night/ledger/runner.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/company-brain/night/ledger/runner.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/path/to/home/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key>
+    <string>/path/to/home</string>
+    <key>NIGHT_MAX_TURNS</key>
+    <string>120</string>
+  </dict>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+# The same schedule for a Linux runner. Add with: crontab -e
+# Replace /path/to/company-brain and /path/to/home. The log file is git-ignored.
+# cron starts with a bare PATH, so it is set here. It must include node, git, gh
+# and claude (Claude Code usually installs to ~/.local/bin).
+PATH=/path/to/home/.local/bin:/usr/local/bin:/usr/bin:/bin
+0 3 * * * cd /path/to/company-brain && NIGHT_MAX_TURNS=120 /bin/bash night/run.sh >> night/ledger/runner.log 2>&1
