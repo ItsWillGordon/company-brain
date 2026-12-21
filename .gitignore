@@ -1,0 +1,20 @@
+# Secrets and per-machine files never go in git
+.env
+.env.*
+.mcp.json
+tools/tools.local.yaml
+.claude/settings.local.json
+
+# The rest of .claude/ is per-machine, except the shared settings and skills
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+
+# Runner log and anything a job fetched raw
+night/ledger/runner.log
+night/**/raw/
+
+node_modules/
+.DS_Store
+*.log
+*.tmp
