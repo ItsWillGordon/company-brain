@@ -1,0 +1,26 @@
+# Copy to tools/tools.local.yaml and fill in for your machine.
+# tools.local.yaml is git-ignored: your connectors are yours.
+#
+# For each capability, give the tool prefix as it shows in your own session.
+# Ask Claude Code to list its tools and look at the part before the tool name.
+
+capabilities:
+  mail:
+    tool_prefix: "<your-mail-connector-prefix>"
+    notes: Signed in as you. Drafts appear in your own mailbox.
+
+  chat:
+    tool_prefix: "<your-chat-connector-prefix>"
+    notes: The bot account is invited to the team review channel only.
+
+  site:
+    tool_prefix: "<your-site-connector-prefix>"
+    notes: Draft access only.
+
+  files:
+    tool_prefix: built-in
+    notes: Read, Edit and Write.
+
+  web:
+    tool_prefix: built-in
+    notes: WebFetch and WebSearch.

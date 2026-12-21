@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "mail": {
+      "command": "<command that starts your mail connector>",
+      "args": []
+    },
+    "chat": {
+      "command": "<command that starts your chat connector>",
+      "args": []
+    },
+    "site": {
+      "command": "<command that starts your website connector>",
+      "args": []
+    }
+  }
+}
