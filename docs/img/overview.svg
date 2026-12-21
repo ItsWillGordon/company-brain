@@ -1,75 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="t">Claude Code for teams: how a team shares skills and rules through one git repo</title>
-  <desc id="d">Each person works with their own Claude Code login and pulls shared skills and rules from one repo. Every change passes an approval gate before it gets to main. A night runner writes to its own branches, passes the same gate, and opens pull requests that a person reviews.</desc>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
-    </marker>
-  </defs>
-  <rect width="1200" height="560" fill="#f4f5f7"/>
-
-  <text x="40" y="48" font-size="22" font-weight="700" fill="#111827">One repo, one set of rules, a person at every exit</text>
-
-  <!-- the gate, spanning both rows -->
-  <rect x="640" y="84" width="220" height="420" rx="10" fill="#1d4ed8"/>
-  <text x="750" y="122" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Approval gate</text>
-  <text x="750" y="158" font-size="15" fill="#dbeafe" text-anchor="middle">pre-push hook</text>
-  <text x="750" y="182" font-size="15" fill="#dbeafe" text-anchor="middle">protected paths</text>
-  <text x="750" y="206" font-size="15" fill="#dbeafe" text-anchor="middle">deny rules</text>
-  <text x="750" y="396" font-size="15" fill="#dbeafe" text-anchor="middle">run from a locked copy,</text>
-  <text x="750" y="420" font-size="15" fill="#dbeafe" text-anchor="middle">checks the job's</text>
-  <text x="750" y="444" font-size="15" fill="#dbeafe" text-anchor="middle">allowed paths</text>
-
-  <!-- row 1: people -->
-  <text x="40" y="78" font-size="13" font-weight="700" fill="#6b7280" letter-spacing="1">BY DAY</text>
-  <rect x="40" y="90" width="240" height="170" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="60" y="124" font-size="18" font-weight="700" fill="#111827">Each person</text>
-  <text x="60" y="156" font-size="15" fill="#374151">their own Claude Code login</text>
-  <text x="60" y="180" font-size="15" fill="#374151">their own connectors</text>
-  <text x="60" y="204" font-size="15" fill="#374151">git pull to get the rules</text>
-  <text x="60" y="228" font-size="15" fill="#374151">drafts only, a person sends</text>
-
-  <rect x="340" y="90" width="240" height="170" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="360" y="124" font-size="18" font-weight="700" fill="#111827">Shared repo</text>
-  <text x="360" y="156" font-size="15" fill="#374151">CLAUDE.md house rules</text>
-  <text x="360" y="180" font-size="15" fill="#374151">skills everyone runs</text>
-  <text x="360" y="204" font-size="15" fill="#374151">settings and hooks</text>
-  <text x="360" y="228" font-size="15" fill="#374151">notes, the team's memory</text>
-
-  <rect x="920" y="90" width="240" height="170" rx="10" fill="#ffffff" stroke="#111827" stroke-width="2"/>
-  <text x="940" y="124" font-size="18" font-weight="700" fill="#111827">main</text>
-  <text x="940" y="156" font-size="15" fill="#374151">what every machine pulls</text>
-  <text x="940" y="180" font-size="15" fill="#374151">protected on the git host</text>
-  <text x="940" y="204" font-size="15" fill="#374151">nothing unread gets in</text>
-
-  <line x1="280" y1="175" x2="336" y2="175" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="580" y1="175" x2="636" y2="175" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="860" y1="175" x2="916" y2="175" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- row 2: the night runner -->
-  <text x="40" y="322" font-size="13" font-weight="700" fill="#6b7280" letter-spacing="1">BY NIGHT</text>
-  <rect x="40" y="334" width="240" height="170" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="60" y="368" font-size="18" font-weight="700" fill="#111827">Night runner</text>
-  <text x="60" y="400" font-size="15" fill="#374151">headless Claude Code</text>
-  <text x="60" y="424" font-size="15" fill="#374151">no connectors at all</text>
-  <text x="60" y="448" font-size="15" fill="#374151">turn budget, time limit</text>
-  <text x="60" y="472" font-size="15" fill="#374151">kill switch: night/OFF</text>
-
-  <rect x="340" y="334" width="240" height="170" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="360" y="368" font-size="18" font-weight="700" fill="#111827">One branch per job</text>
-  <text x="360" y="400" font-size="15" fill="#374151">night/&lt;date&gt;-&lt;job&gt;</text>
-  <text x="360" y="424" font-size="15" fill="#374151">in a throwaway worktree</text>
-  <text x="360" y="448" font-size="15" fill="#374151">logged in the ledger</text>
-
-  <rect x="920" y="334" width="240" height="170" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="940" y="368" font-size="18" font-weight="700" fill="#111827">Pull request</text>
-  <text x="940" y="400" font-size="15" fill="#374151">a person reads the diff</text>
-  <text x="940" y="424" font-size="15" fill="#374151">merge, edit or close</text>
-  <text x="940" y="448" font-size="15" fill="#374151">a failed gate: no push</text>
-
-  <line x1="280" y1="419" x2="336" y2="419" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="580" y1="419" x2="636" y2="419" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="860" y1="419" x2="916" y2="419" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <line x1="1040" y1="334" x2="1040" y2="266" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
-  <text x="1054" y="304" font-size="14" fill="#374151">after review</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 588" width="1200" height="588" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Claude Code for teams: how a team shares skills and rules through one git repo</title>
+<desc id="d">Each person works with their own Claude Code login and pulls shared skills and rules from one repo. Every change passes an approval gate before it gets to main. A night runner writes to its own branches, passes the same gate, and opens pull requests that a person reviews.</desc>
+<rect width="1200" height="588" rx="16" fill="#f5f5f7"/>
+<text x="48" y="76" font-size="24" font-weight="600" letter-spacing="-0.2" fill="#1d1d1f">One repo, one set of rules, a person at every exit</text>
+<text x="48" y="120" font-size="12" font-weight="600" letter-spacing="0.8" fill="#6e6e73">BY DAY</text>
+<text x="48" y="352" font-size="12" font-weight="600" letter-spacing="0.8" fill="#6e6e73">BY NIGHT</text>
+<rect x="48" y="136" width="256" height="172" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="174" font-size="18" font-weight="600" fill="#1d1d1f">Each person</text>
+<text x="68" y="204" font-size="15" fill="#6e6e73">their own Claude Code login</text>
+<text x="68" y="228" font-size="15" fill="#6e6e73">their own connectors</text>
+<text x="68" y="252" font-size="15" fill="#6e6e73">git pull to get the rules</text>
+<text x="68" y="276" font-size="15" fill="#6e6e73">drafts only, a person sends</text>
+<rect x="344" y="136" width="256" height="172" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="364" y="174" font-size="18" font-weight="600" fill="#1d1d1f">Shared repo</text>
+<text x="364" y="204" font-size="15" fill="#6e6e73">CLAUDE.md house rules</text>
+<text x="364" y="228" font-size="15" fill="#6e6e73">skills everyone runs</text>
+<text x="364" y="252" font-size="15" fill="#6e6e73">settings and hooks</text>
+<text x="364" y="276" font-size="15" fill="#6e6e73">notes, the team's memory</text>
+<rect x="896" y="136" width="256" height="172" rx="16" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.5"/>
+<text x="916" y="174" font-size="18" font-weight="600" fill="#1d1d1f">main</text>
+<text x="916" y="204" font-size="15" fill="#6e6e73">what every machine pulls</text>
+<text x="916" y="228" font-size="15" fill="#6e6e73">protected on the git host</text>
+<text x="916" y="252" font-size="15" fill="#6e6e73">nothing unread gets in</text>
+<rect x="48" y="368" width="256" height="172" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="68" y="406" font-size="18" font-weight="600" fill="#1d1d1f">Night runner</text>
+<text x="68" y="436" font-size="15" fill="#6e6e73">headless Claude Code</text>
+<text x="68" y="460" font-size="15" fill="#6e6e73">no connectors at all</text>
+<text x="68" y="484" font-size="15" fill="#6e6e73">turn budget, time limit</text>
+<text x="68" y="508" font-size="15" fill="#6e6e73">kill switch: night/OFF</text>
+<rect x="344" y="368" width="256" height="172" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="364" y="406" font-size="18" font-weight="600" fill="#1d1d1f">One branch per job</text>
+<text x="364" y="436" font-size="15" fill="#6e6e73">night/&lt;date&gt;-&lt;job&gt;</text>
+<text x="364" y="460" font-size="15" fill="#6e6e73">in a throwaway worktree</text>
+<text x="364" y="484" font-size="15" fill="#6e6e73">logged in the ledger</text>
+<rect x="896" y="368" width="256" height="172" rx="16" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5"/>
+<text x="916" y="406" font-size="18" font-weight="600" fill="#1d1d1f">Pull request</text>
+<text x="916" y="436" font-size="15" fill="#6e6e73">a person reads the diff</text>
+<text x="916" y="460" font-size="15" fill="#6e6e73">merge, edit or close</text>
+<text x="916" y="484" font-size="15" fill="#6e6e73">a failed gate: no push</text>
+<rect x="640" y="136" width="216" height="404" rx="16" fill="#ffffff" stroke="#b84e1f" stroke-width="1.5"/>
+<text x="748" y="174" font-size="18" font-weight="600" text-anchor="middle" fill="#1d1d1f">Approval gate</text>
+<text x="748" y="204" font-size="15" text-anchor="middle" fill="#6e6e73">pre-push hook</text>
+<text x="748" y="228" font-size="15" text-anchor="middle" fill="#6e6e73">protected paths</text>
+<text x="748" y="252" font-size="15" text-anchor="middle" fill="#6e6e73">deny rules</text>
+<text x="748" y="436" font-size="15" text-anchor="middle" fill="#6e6e73">run from a locked copy,</text>
+<text x="748" y="460" font-size="15" text-anchor="middle" fill="#6e6e73">checks the job's</text>
+<text x="748" y="484" font-size="15" text-anchor="middle" fill="#6e6e73">allowed paths</text>
+<path d="M310 222 L338 222" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M331 227 L338 222 L331 217" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606 222 L634 222" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M627 227 L634 222 L627 217" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M862 222 L890 222" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M883 227 L890 222 L883 217" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 454 L338 454" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M331 459 L338 454 L331 449" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M606 454 L634 454" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M627 459 L634 454 L627 449" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M862 454 L890 454" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M883 459 L890 454 L883 449" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1024 360 L1024 316" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linejoin="round"/><path d="M1029 323 L1024 316 L1019 323" fill="none" stroke="#6e6e73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1038" y="344" font-size="13" fill="#6e6e73">after review</text>
 </svg>

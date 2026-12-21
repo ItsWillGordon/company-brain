@@ -1,14 +1,16 @@
 # Claude Code for teams: a shared company brain
 
-A working example of running Claude Code across a small team from one git repo, with shared Claude Code skills, a CLAUDE.md, Claude Code hooks and a human approval gate, plus a night runner that drafts work as pull requests for a person to review.
+A working example of a small team running Claude Code from one git repo. The skills, the CLAUDE.md and the hooks are shared, a human approval gate sits in front of anything outbound, and a night runner drafts work as pull requests for a person to review.
 
-![Claude Code for teams diagram: people with their own logins share one repo, every change passes an approval gate before main, and a night runner opens pull requests a person reviews](docs/img/overview.svg)
+![Terminal output of the night runner's dry run for 2026-12-22: nothing will be changed, pushed or sent, one job would run and end as a pull request into main, one is skipped](docs/img/night-dry-run.png)
 
-When a team starts using Claude Code, each person ends up with their own prompts, their own skills and their own idea of what the AI may send. This repo puts all of that in git. A `git pull` gives everyone the same skills and rules, and a change to either is a pull request. Anything addressed to someone outside the team stops at a draft that a person reads and sends.
+A small team gets uneven results from AI when every person sets it up alone. The good prompt lives on one laptop, the rule about never emailing a customer lives in someone's head, and nobody can say what ran overnight. A marketing team running AI agents hits this early. I wanted one copy of the setup, versioned and reviewed like the rest of a team's shared work. I also wanted the rule that a person approves anything outbound to be enforced by settings and scripts, so it doesn't depend on a prompt being obeyed.
+
+So this repo puts the setup in git. A `git pull` gives everyone the same skills and rules, and a change to either is a pull request. Anything addressed to someone outside the team stops at a draft that a person reads and sends.
 
 The company in the example, Northfield Studio, is a six-person design studio with a few dozen demo notes. Northfield Studio is fictional. Any resemblance to a real business is a coincidence. The machinery around it comes from a repo I built to run AI work at a small company. The companion app that draws the knowledge graph is [company-brain-dashboard](https://github.com/ItsWillGordon/company-brain-dashboard).
 
-## Try it in two minutes
+## Run the Northfield demo
 
 You need Node 22 or newer, git and bash. There is nothing to install, no login and no key.
 
@@ -66,18 +68,16 @@ node evals/run-evals.mjs
 node --test tests/*.test.mjs
 ```
 
-## Why it exists
+## How the shared skills, CLAUDE.md and hooks fit together
 
-A small team gets uneven results from AI when every person sets it up alone. The good prompt lives on one laptop, the rule about never emailing a customer lives in someone's head, and nobody can say what ran overnight. A marketing team running AI agents hits this early. I wanted one copy of the setup, versioned and reviewed like the rest of a team's shared work. I also wanted the rule that a person approves anything outbound to be enforced by settings and scripts, so it doesn't depend on a prompt being obeyed.
-
-## Shared skills, CLAUDE.md and hooks: how it works
+![Diagram of the setup: people with their own logins share one repo, every change passes an approval gate before main, and a night runner opens pull requests a person reviews](docs/img/overview.svg)
 
 | Piece | What it does | Where |
 |---|---|---|
 | CLAUDE.md | House rules Claude Code reads at the start of every session: drafts only, name your sources, what stays in the repo | `CLAUDE.md` |
 | Shared skills | Three small skills everyone gets by pulling. They name a capability such as "mail", and a resolver script maps it to the connector on that machine. | `.claude/skills/`, `scripts/resolve-capability.mjs` |
 | Deny rules | The harness refuses send and publish tools, whatever a prompt says | `.claude/settings.json` |
-| Claude Code hook | Refuses the plain forms of a force push, a push to `main`, a skipped hook and a merge. A seatbelt: [what it catches and what it doesn't](docs/deny-rules.md#the-bash-hook). | `hooks/guard-bash.mjs` |
+| Claude Code hook | Refuses the plain forms of a force push, a push to `main`, a skipped hook and a merge. It stops mistakes and the plain shortcuts. [What it catches and what it doesn't](docs/deny-rules.md#the-bash-hook). | `hooks/guard-bash.mjs` |
 | Approval gate | Reads the commits being pushed: nothing straight to `main`, no protected paths on a night branch, no connector names in skills, no credentials in notes | `scripts/check-gates.mjs`, `.githooks/pre-push` |
 | Protected paths | The one list of files only a person may change | `gates/protected-paths.txt`, `PROTECTED.md` |
 | Night runner | Headless Claude Code jobs, each in a throwaway worktree, each ending as a pull request. Turn budget, time limit, ledger, kill switch. | `night/` |
@@ -89,7 +89,7 @@ Nobody shares a login. Logins, connector sign-ins and the capability mapping sta
 
 ## Security model
 
-A person is the last step on every path out: an unattended change arrives as a pull request, and an outbound message stops at a draft. A night job works in a throwaway worktree, the gate that judges it runs from a locked copy of the scripts, and only the one commit the gate judged is pushed. The tests try the ways a job could rewrite the rules or the checks, and each one ends with nothing pushed. None of this is a sandbox: a job that can start a detached process, or that is given web tools, is outside what the runner can contain. [docs/security-model.md](docs/security-model.md) lists what the code does and what it cannot, and says to run it as a dedicated OS user or in a container.
+A person is the last step on every path out: an unattended change arrives as a pull request, and an outbound message stops at a draft. A night job works in a throwaway worktree, the gate that judges it runs from a locked copy of the scripts, and only the one commit the gate judged is pushed. The tests try the ways a job could rewrite the rules or the checks, and each one ends with nothing pushed. None of this is a sandbox. A job that can start a detached process, or that is given web tools, is outside what the runner can contain. [docs/security-model.md](docs/security-model.md) lists what the code does and what it cannot, and says to run it as a dedicated OS user or in a container.
 
 ## Claude Code team setup
 
@@ -100,18 +100,22 @@ The source is published to be read, so ask me before using it. These steps descr
 1. A setup like this lives in a private repo with `main` protected on the git host. That setting is the control that counts. The hooks here are a second line.
 2. `CLAUDE.md`, `notes/`, `departments.yaml` and the skills hold the team's own content. The ones here are demo content.
 3. Each person clones, runs `git config core.hooksPath .githooks`, and copies `tools/tools.local.example.yaml` and `.mcp.example.json` to their local names. Using the same connector names on every machine is what makes one deny list work for everyone.
-4. Add your remote to `.allowed-remotes`. Until you do, the hook blocks every push.
-5. For the night runner, use a dedicated OS user with its own Claude Code login and a repo-scoped token. Do a dry run, then one supervised night.
+4. The remote goes in `.allowed-remotes`. Until it is there, the hook blocks every push.
+5. The night runner gets a dedicated OS user with its own Claude Code login and a repo-scoped token. A dry run comes first, then one supervised night.
 
-## What went wrong along the way
+## Where the first version was wrong
 
-[NOTES.txt](NOTES.txt) has the longer list. These mattered most.
+The first runner script pushed to `main`. It was written to commit its morning digest straight there and to fall back to a force push when a branch already existed. Both are gone, and a test checks that `main` never moves.
 
-- **The first runner script pushed to main.** It was written to commit its morning digest straight to `main` and to fall back to a force push when a branch already existed. Both are gone, and a test checks that `main` never moves.
-- **A job could switch off its own gate.** The gate, the hooks and the helper scripts all ran from the same folder the job was editing. Two more reviews then got past the redesign, through a planted `.git` folder and a file name git quotes. The tests now play each of those.
-- **Stock macOS bash broke it.** The script used bash 4 syntax, and launchd runs `/bin/bash`, which is 3.2.
-- **Four copies of the protected list disagreed.** One guarded a file that didn't exist and left out `CLAUDE.md`. There is one list now.
-- **A deny rule with the wrong tool name does nothing.** An audit found send-capable tools the first list had missed.
+A job could also switch off its own gate, because the gate, the hooks and the helper scripts all ran from the same folder the job was editing. Two more reviews then got past the redesign, through a planted `.git` folder and a file name git quotes. The tests now play each of those.
+
+Three smaller ones:
+
+- Stock macOS bash broke the script. It used bash 4 syntax, and launchd runs `/bin/bash`, which is 3.2.
+- Four copies of the protected list disagreed. One guarded a file that didn't exist and left out `CLAUDE.md`. There is one list now.
+- A deny rule with the wrong tool name does nothing. An audit found send-capable tools the first list had missed.
+
+[NOTES.txt](NOTES.txt) has the longer list.
 
 ## Tests
 
@@ -133,11 +137,11 @@ The suite needs no network, no login and no model. The runner tests run `night/r
 
 This project isn't affiliated with Anthropic or GitHub. "Claude", "Claude Code" and "GitHub" are their trademarks.
 
-## How I built this
+## How it was built
 
-I built this with Claude Code. The goal, the rules and the decisions along the way were mine. Claude Code wrote most of the code and the tests to my direction.
+I decided what the repo had to do and which rules it enforces. Claude Code wrote most of the code and the tests, to my direction.
 
-Published as a snapshot on December 21, 2026; the private history stays private.
+This copy was published as a snapshot on December 21, 2026, and the private history stays private.
 
 ## Licence
 
