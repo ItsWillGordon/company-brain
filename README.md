@@ -117,7 +117,7 @@ A person is the last step on every path out: an unattended change arrives as a p
 node --test tests/*.test.mjs
 ```
 
-The suite needs no network, no login and no model. The runner tests run `night/run.sh` end to end in a throwaway repository with a local bare remote and stand-in `claude` and `gh` commands. The rest covers the graph builder, the link checker, the gate and pre-push rules, job validation, the ledger, the Bash hook, the capability resolver, the eval harness and the signing shared with the dashboard. CI is set up to run the same suite. It has not run yet, and I will update this line after the first run.
+The suite needs no network, no login and no model. The runner tests run `night/run.sh` end to end in a throwaway repository with a local bare remote and stand-in `claude` and `gh` commands. The rest covers the graph builder, the link checker, the gate and pre-push rules, job validation, the ledger, the Bash hook, the capability resolver, the eval harness and the signing shared with the dashboard. GitHub runs the same suite on every push to `main`.
 
 ## Limits
 
