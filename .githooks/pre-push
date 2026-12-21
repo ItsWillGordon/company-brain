@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs before every push. Turn it on once per clone:
+#   git config core.hooksPath .githooks
+#
+# git gives this hook the remote's name and address as arguments, and the list
+# of refs being pushed on stdin. Both are checked.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+# 1. Only push to remotes the team has listed.
+bash "${repo_root}/scripts/check-remote.sh" "$@"
+
+# 2. Look at the commits being pushed: no push to main, protected paths on
+#    night branches, tool names in skills, secrets in notes. Reads stdin.
+node "${repo_root}/scripts/check-gates.mjs" --pre-push "${1:-}"

@@ -1,0 +1,9 @@
+# Places this repo may be pushed to. One extended regular expression per line.
+# scripts/check-remote.sh reads this from the pre-push hook and blocks any
+# destination that matches nothing here, including when this file is missing.
+#
+# Add your organisation's remote, for example:
+#   ^git@github\.com:your-org/company-brain(\.git)?$
+#   ^https://github\.com/your-org/company-brain(\.git)?$
+#
+# Leave out personal accounts and anything shared with people outside the team.

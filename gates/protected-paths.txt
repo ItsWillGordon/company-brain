@@ -1,0 +1,34 @@
+# Paths only a person may change. One pattern per line.
+#
+# A night job that touches any of these fails the gate and is not pushed, and
+# the pre-push hook refuses them on a night/* branch from any machine. This
+# file is the only copy of the list: the gate, the night runner and the
+# per-job settings all read it, and PROTECTED.md explains each entry.
+#
+# Patterns: an exact file, or a folder followed by /** for everything in it.
+
+CLAUDE.md
+PROTECTED.md
+README.md
+departments.yaml
+package.json
+.gitignore
+.allowed-remotes
+.mcp.example.json
+.claude/**
+.githooks/**
+.github/**
+gates/**
+hooks/**
+scripts/**
+tools/**
+evals/**
+tests/**
+docs/**
+night/run.sh
+night/night-rules.md
+night/OFF
+night/lib/**
+night/jobs/**
+night/launchd/**
+night/cron.example
