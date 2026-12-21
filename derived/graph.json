@@ -1,0 +1,1434 @@
+{
+  "nodes": [
+    {
+      "id": "dept:direction",
+      "type": "department",
+      "label": "Direction",
+      "x": -511.45,
+      "y": 223.72,
+      "hx": 0,
+      "hy": 0,
+      "size": 6,
+      "dept": "direction",
+      "path": null,
+      "excerpt": "Runs the studio and approves what goes out",
+      "tags": []
+    },
+    {
+      "id": "dept:design",
+      "type": "department",
+      "label": "Design",
+      "x": 611.99,
+      "y": 52.09,
+      "hx": 400,
+      "hy": 0,
+      "size": 7,
+      "dept": "design",
+      "path": null,
+      "excerpt": "Identity, signage and illustration",
+      "tags": []
+    },
+    {
+      "id": "dept:delivery",
+      "type": "department",
+      "label": "Delivery",
+      "x": -463.14,
+      "y": -210.48,
+      "hx": 900,
+      "hy": 0,
+      "size": 7,
+      "dept": "delivery",
+      "path": null,
+      "excerpt": "Project management and website builds",
+      "tags": []
+    },
+    {
+      "id": "dept:operations",
+      "type": "department",
+      "label": "Operations",
+      "x": -440.68,
+      "y": -310.93,
+      "hx": 1300,
+      "hy": 0,
+      "size": 6,
+      "dept": "operations",
+      "path": null,
+      "excerpt": "Licences, suppliers and the calendar",
+      "tags": []
+    },
+    {
+      "id": ".claude/skills/link-check/SKILL",
+      "type": "skill",
+      "label": "link-check",
+      "x": 32,
+      "y": 424.94,
+      "hx": 450,
+      "hy": 900,
+      "size": 6,
+      "dept": null,
+      "path": ".claude/skills/link-check/SKILL.md",
+      "excerpt": "A toy skill for the demo studio.",
+      "tags": []
+    },
+    {
+      "id": ".claude/skills/meeting-notes/SKILL",
+      "type": "skill",
+      "label": "meeting-notes",
+      "x": -670.88,
+      "y": 87.75,
+      "hx": 650,
+      "hy": 900,
+      "size": 7,
+      "dept": null,
+      "path": ".claude/skills/meeting-notes/SKILL.md",
+      "excerpt": "A toy skill for the demo studio. It shows the shape of a shared skill, with nothing clever in it.",
+      "tags": []
+    },
+    {
+      "id": ".claude/skills/weekly-digest/SKILL",
+      "type": "skill",
+      "label": "weekly-digest",
+      "x": 350.23,
+      "y": -362.78,
+      "hx": 850,
+      "hy": 900,
+      "size": 6,
+      "dept": null,
+      "path": ".claude/skills/weekly-digest/SKILL.md",
+      "excerpt": "A small skill for the demo studio. It writes a file, and it can prepare a mail draft. It never sends.",
+      "tags": []
+    },
+    {
+      "id": "night/jobs/broken-links",
+      "type": "job",
+      "label": "Fix broken links",
+      "x": -117.6,
+      "y": 392.94,
+      "hx": 550,
+      "hy": 1050,
+      "size": 6,
+      "dept": null,
+      "path": "night/jobs/broken-links.md",
+      "excerpt": "A demo job. It does what the link-check skill describes.",
+      "tags": []
+    },
+    {
+      "id": "night/jobs/weekly-digest",
+      "type": "job",
+      "label": "Draft the weekly digest",
+      "x": 469.63,
+      "y": -310.43,
+      "hx": 750,
+      "hy": 1050,
+      "size": 6,
+      "dept": null,
+      "path": "night/jobs/weekly-digest.md",
+      "excerpt": "A demo job. It does the file half of the weekly-digest skill. A night job has no mail connector, so it never drafts mail.",
+      "tags": []
+    },
+    {
+      "id": "notes/meetings/2026-11-23-studio-sync",
+      "type": "meeting",
+      "label": "Studio sync, 23 Nov",
+      "x": -104.33,
+      "y": 42.31,
+      "hx": 150,
+      "hy": 600,
+      "size": 10,
+      "dept": null,
+      "path": "notes/meetings/2026-11-23-studio-sync.md",
+      "excerpt": "- riverbend-library-report: uncoated paper.",
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "notes/meetings/2026-11-30-studio-sync",
+      "type": "meeting",
+      "label": "Studio sync, 30 Nov",
+      "x": -96.53,
+      "y": 138.26,
+      "hx": 350,
+      "hy": 600,
+      "size": 10,
+      "dept": null,
+      "path": "notes/meetings/2026-11-30-studio-sync.md",
+      "excerpt": "- riverbend-library-report: charts are redrawn by hand.",
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "notes/meetings/2026-12-07-studio-sync",
+      "type": "meeting",
+      "label": "Studio sync, 7 Dec",
+      "x": 152.35,
+      "y": -114.25,
+      "hx": 550,
+      "hy": 600,
+      "size": 10,
+      "dept": null,
+      "path": "notes/meetings/2026-12-07-studio-sync.md",
+      "excerpt": "- lakeside-museum-wayfinding: icons use a single line weight.",
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "type": "meeting",
+      "label": "Oakfield kickoff, 9 Dec",
+      "x": -22.17,
+      "y": -65.57,
+      "hx": 750,
+      "hy": 600,
+      "size": 9,
+      "dept": null,
+      "path": "notes/meetings/2026-12-09-oakfield-kickoff.md",
+      "excerpt": "Kickoff for oakfield-market-signage, run to the project-kickoff playbook.",
+      "tags": [
+        "meeting",
+        "kickoff"
+      ]
+    },
+    {
+      "id": "notes/meetings/2026-12-14-studio-sync",
+      "type": "meeting",
+      "label": "Studio sync, 14 Dec",
+      "x": 36.56,
+      "y": -146.25,
+      "hx": 950,
+      "hy": 600,
+      "size": 11,
+      "dept": null,
+      "path": "notes/meetings/2026-12-14-studio-sync.md",
+      "excerpt": "- lakeside-museum-wayfinding: floor map moves from A2 to A1.",
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "type": "meeting",
+      "label": "Riverbend proof review, 16 Dec",
+      "x": 128.01,
+      "y": 140.03,
+      "hx": 1150,
+      "hy": 600,
+      "size": 9,
+      "dept": null,
+      "path": "notes/meetings/2026-12-16-riverbend-proof-review.md",
+      "excerpt": "First proof of riverbend-library-report, checked with print-proofing.",
+      "tags": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "notes/playbooks/brand-guidelines",
+      "type": "playbook",
+      "label": "Writing a brand guide",
+      "x": 588.57,
+      "y": -84.75,
+      "hx": -100,
+      "hy": 450,
+      "size": 9,
+      "dept": null,
+      "path": "notes/playbooks/brand-guidelines.md",
+      "excerpt": "Every identity project ends with a one-page guide the customer can hand to a printer.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/closing-a-project",
+      "type": "playbook",
+      "label": "Closing a project",
+      "x": -247.65,
+      "y": -251.6,
+      "hx": 87.5,
+      "hy": 450,
+      "size": 9,
+      "dept": null,
+      "path": "notes/playbooks/closing-a-project.md",
+      "excerpt": "A project is closed when the files are findable by someone who was never on it.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/colour-checks",
+      "type": "playbook",
+      "label": "Colour checks",
+      "x": 454.45,
+      "y": 140.51,
+      "hx": 275,
+      "hy": 450,
+      "size": 10,
+      "dept": null,
+      "path": "notes/playbooks/colour-checks.md",
+      "excerpt": "Colour drifts between screen and paper. These checks catch it early.",
+      "tags": [
+        "playbook",
+        "print"
+      ]
+    },
+    {
+      "id": "notes/playbooks/customer-feedback",
+      "type": "playbook",
+      "label": "Taking customer feedback",
+      "x": -335.62,
+      "y": 293.7,
+      "hx": 462.5,
+      "hy": 450,
+      "size": 7,
+      "dept": null,
+      "path": "notes/playbooks/customer-feedback.md",
+      "excerpt": "Feedback is collected once per round, from one person, in writing.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/file-naming",
+      "type": "playbook",
+      "label": "File naming",
+      "x": 12.07,
+      "y": -282.99,
+      "hx": 650,
+      "hy": 450,
+      "size": 9,
+      "dept": null,
+      "path": "notes/playbooks/file-naming.md",
+      "excerpt": "Files are named projectthingversion.ext, all lower case, with a two-digit version.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/handoff-checklist",
+      "type": "playbook",
+      "label": "Handoff checklist",
+      "x": 48.84,
+      "y": 10.31,
+      "hx": 837.5,
+      "hy": 450,
+      "size": 10,
+      "dept": null,
+      "path": "notes/playbooks/handoff-checklist.md",
+      "excerpt": "Before anything goes to a customer, a person checks:",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/meeting-notes-format",
+      "type": "playbook",
+      "label": "Meeting notes format",
+      "x": -595.67,
+      "y": -10.51,
+      "hx": 1025,
+      "hy": 450,
+      "size": 8,
+      "dept": null,
+      "path": "notes/playbooks/meeting-notes-format.md",
+      "excerpt": "Meeting notes are short and always have the same three parts.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/playbooks/print-proofing",
+      "type": "playbook",
+      "label": "Print proofing",
+      "x": 5.46,
+      "y": 230.77,
+      "hx": 1212.5,
+      "hy": 450,
+      "size": 9,
+      "dept": null,
+      "path": "notes/playbooks/print-proofing.md",
+      "excerpt": "A proof is checked on paper, never on a screen.",
+      "tags": [
+        "playbook",
+        "print"
+      ]
+    },
+    {
+      "id": "notes/playbooks/project-kickoff",
+      "type": "playbook",
+      "label": "Project kickoff",
+      "x": -439.84,
+      "y": 91.92,
+      "hx": 1400,
+      "hy": 450,
+      "size": 9,
+      "dept": null,
+      "path": "notes/playbooks/project-kickoff.md",
+      "excerpt": "Every project starts with a one-hour kickoff and a note.",
+      "tags": [
+        "playbook"
+      ]
+    },
+    {
+      "id": "notes/projects/fernhill-coop-website",
+      "type": "project",
+      "label": "Fernhill Co-op website",
+      "x": 148.38,
+      "y": -305.54,
+      "hx": 250,
+      "hy": 300,
+      "size": 8,
+      "dept": null,
+      "path": "notes/projects/fernhill-coop-website.md",
+      "excerpt": "A twelve-page website for a food co-op. Theo is building it and Marcus is supplying page designs.",
+      "tags": [
+        "project",
+        "web"
+      ]
+    },
+    {
+      "id": "notes/projects/lakeside-museum-wayfinding",
+      "type": "project",
+      "label": "Lakeside Museum wayfinding",
+      "x": 243.47,
+      "y": -57.6,
+      "hx": 450,
+      "hy": 300,
+      "size": 9,
+      "dept": null,
+      "path": "notes/projects/lakeside-museum-wayfinding.md",
+      "excerpt": "New signs and a floor map for a small museum. Marcus is drawing the icon set and Sofia is coordinating the print vendor.",
+      "tags": [
+        "project",
+        "signage"
+      ]
+    },
+    {
+      "id": "notes/projects/marlowe-bakery-rebrand",
+      "type": "project",
+      "label": "Marlowe Bakery rebrand",
+      "x": 490.42,
+      "y": -176.69,
+      "hx": 650,
+      "hy": 300,
+      "size": 9,
+      "dept": null,
+      "path": "notes/projects/marlowe-bakery-rebrand.md",
+      "excerpt": "A new logo, colour set and packaging labels for a neighbourhood bakery. Three logo directions went to the owner on 2026-12-10 and one came b",
+      "tags": [
+        "project",
+        "identity"
+      ]
+    },
+    {
+      "id": "notes/projects/oakfield-market-signage",
+      "type": "project",
+      "label": "Oakfield Market stall signage",
+      "x": 325.38,
+      "y": -144.69,
+      "hx": 850,
+      "hy": 300,
+      "size": 9,
+      "dept": null,
+      "path": "notes/projects/oakfield-market-signage.md",
+      "excerpt": "Hanging signs and price boards for twelve stalls in a covered market. Kicked off in 2026-12-09-oakfield-kickoff.",
+      "tags": [
+        "project",
+        "signage"
+      ]
+    },
+    {
+      "id": "notes/projects/riverbend-library-report",
+      "type": "project",
+      "label": "Riverbend Library annual report",
+      "x": 150.2,
+      "y": 257.16,
+      "hx": 1050,
+      "hy": 300,
+      "size": 10,
+      "dept": null,
+      "path": "notes/projects/riverbend-library-report.md",
+      "excerpt": "A 24-page printed annual report for a public library, with six illustrated spreads.",
+      "tags": [
+        "project",
+        "print"
+      ]
+    },
+    {
+      "id": "notes/reference/accessibility-checklist",
+      "type": "reference",
+      "label": "Accessibility checklist",
+      "x": 308.48,
+      "y": 185.28,
+      "hx": 50,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/accessibility-checklist.md",
+      "excerpt": "Checks for anything people have to read.",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "id": "notes/reference/archive-layout",
+      "type": "reference",
+      "label": "Archive layout",
+      "x": -139.31,
+      "y": -373.94,
+      "hx": 250,
+      "hy": 750,
+      "size": 7,
+      "dept": null,
+      "path": "notes/reference/archive-layout.md",
+      "excerpt": "Where finished work lives.",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "id": "notes/reference/colour-profiles",
+      "type": "reference",
+      "label": "Colour profiles",
+      "x": 547.75,
+      "y": 244.83,
+      "hx": 450,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/colour-profiles.md",
+      "excerpt": "Which colour profile to work in, by paper.",
+      "tags": [
+        "reference",
+        "print"
+      ]
+    },
+    {
+      "id": "notes/reference/glossary",
+      "type": "reference",
+      "label": "Studio glossary",
+      "x": -220.51,
+      "y": 235.81,
+      "hx": 650,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/glossary.md",
+      "excerpt": "Words the studio uses in a particular way.",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "id": "notes/reference/holiday-cover",
+      "type": "reference",
+      "label": "Holiday cover",
+      "x": -303.33,
+      "y": 23.93,
+      "hx": 850,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/holiday-cover.md",
+      "excerpt": "Who covers what when people are away. Kofi updates it each quarter.",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "id": "notes/reference/paper-stocks",
+      "type": "reference",
+      "label": "Paper stocks",
+      "x": 336.73,
+      "y": 316.22,
+      "hx": 1050,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/paper-stocks.md",
+      "excerpt": "Papers the studio has printed on and would use again.",
+      "tags": [
+        "reference",
+        "print"
+      ]
+    },
+    {
+      "id": "notes/reference/typeface-licences",
+      "type": "reference",
+      "label": "Typeface licences",
+      "x": -488.86,
+      "y": -114.98,
+      "hx": 1250,
+      "hy": 750,
+      "size": 8,
+      "dept": null,
+      "path": "notes/reference/typeface-licences.md",
+      "excerpt": "Every typeface in use, who it is licensed to and when the licence renews. Kofi keeps this list.",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "id": "notes/team/dana-whitlock",
+      "type": "person",
+      "label": "Dana Whitlock",
+      "x": -256.22,
+      "y": 126.42,
+      "hx": 0,
+      "hy": 150,
+      "size": 10,
+      "dept": "direction",
+      "path": "notes/team/dana-whitlock.md",
+      "excerpt": "Dana runs the studio and signs off on anything that goes to a customer. She owns the house rules in this repo and reviews every pull request",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "notes/team/ingrid-solberg",
+      "type": "person",
+      "label": "Ingrid Solberg",
+      "x": 277.58,
+      "y": 78.76,
+      "hx": 300,
+      "hy": 150,
+      "size": 10,
+      "dept": "design",
+      "path": "notes/team/ingrid-solberg.md",
+      "excerpt": "Ingrid is the illustrator. She draws icon sets and editorial pieces, and she owns colour-checks because print colour is where her work goes ",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "notes/team/kofi-mensah",
+      "type": "person",
+      "label": "Kofi Mensah",
+      "x": -295.89,
+      "y": -138.55,
+      "hx": 1300,
+      "hy": 150,
+      "size": 11,
+      "dept": "operations",
+      "path": "notes/team/kofi-mensah.md",
+      "excerpt": "Kofi runs studio operations: licences, suppliers and the calendar. He keeps typeface-licences and holiday-cover up to date and owns closing-",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "notes/team/marcus-oyelaran",
+      "type": "person",
+      "label": "Marcus Oyelaran",
+      "x": 382.3,
+      "y": -25.89,
+      "hx": 500,
+      "hy": 150,
+      "size": 11,
+      "dept": "design",
+      "path": "notes/team/marcus-oyelaran.md",
+      "excerpt": "Marcus is the senior designer. He keeps brand-guidelines current and leads the visual side of marlowe-bakery-rebrand.",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "notes/team/sofia-lindqvist",
+      "type": "person",
+      "label": "Sofia Lindqvist",
+      "x": -249.57,
+      "y": -51.34,
+      "hx": 800,
+      "hy": 150,
+      "size": 11,
+      "dept": "delivery",
+      "path": "notes/team/sofia-lindqvist.md",
+      "excerpt": "Sofia is the project manager. She writes up the weekly studio sync using meeting-notes-format and keeps the handoff-checklist honest.",
+      "tags": [
+        "team"
+      ]
+    },
+    {
+      "id": "notes/team/theo-brandt",
+      "type": "person",
+      "label": "Theo Brandt",
+      "x": -102.31,
+      "y": -202.21,
+      "hx": 1000,
+      "hy": 150,
+      "size": 10,
+      "dept": "delivery",
+      "path": "notes/team/theo-brandt.md",
+      "excerpt": "Theo builds the websites. He owns file-naming because he is the one who has to find the files later.",
+      "tags": [
+        "team"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/projects/riverbend-library-report",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/reference/holiday-cover",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/reference/typeface-licences",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/projects/riverbend-library-report",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/playbooks/project-kickoff",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/playbooks/customer-feedback",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/projects/lakeside-museum-wayfinding",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/projects/fernhill-coop-website",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/projects/marlowe-bakery-rebrand",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "target": "notes/projects/oakfield-market-signage",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "target": "notes/playbooks/project-kickoff",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/projects/lakeside-museum-wayfinding",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/projects/marlowe-bakery-rebrand",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/projects/fernhill-coop-website",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/reference/holiday-cover",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/projects/riverbend-library-report",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/playbooks/print-proofing",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/reference/paper-stocks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/closing-a-project",
+      "target": "notes/playbooks/file-naming",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/closing-a-project",
+      "target": "notes/reference/typeface-licences",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/closing-a-project",
+      "target": "notes/playbooks/handoff-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/colour-checks",
+      "target": "notes/reference/colour-profiles",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/colour-checks",
+      "target": "notes/reference/accessibility-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/handoff-checklist",
+      "target": "notes/playbooks/file-naming",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/handoff-checklist",
+      "target": "notes/reference/accessibility-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/print-proofing",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/project-kickoff",
+      "target": "notes/playbooks/meeting-notes-format",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/fernhill-coop-website",
+      "target": "notes/meetings/2026-12-14-studio-sync",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/lakeside-museum-wayfinding",
+      "target": "notes/meetings/2026-12-07-studio-sync",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/lakeside-museum-wayfinding",
+      "target": "notes/playbooks/handoff-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/marlowe-bakery-rebrand",
+      "target": "notes/playbooks/brand-guidelines",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/oakfield-market-signage",
+      "target": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/oakfield-market-signage",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/reference/paper-stocks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/meetings/2026-11-23-studio-sync",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/reference/accessibility-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/playbooks/print-proofing",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/accessibility-checklist",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/accessibility-checklist",
+      "target": "notes/playbooks/handoff-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/archive-layout",
+      "target": "notes/playbooks/file-naming",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/archive-layout",
+      "target": "notes/playbooks/closing-a-project",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/colour-profiles",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/glossary",
+      "target": "notes/playbooks/print-proofing",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/glossary",
+      "target": "notes/playbooks/customer-feedback",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/glossary",
+      "target": "notes/playbooks/handoff-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/glossary",
+      "target": "notes/playbooks/project-kickoff",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/holiday-cover",
+      "target": "notes/playbooks/print-proofing",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/paper-stocks",
+      "target": "notes/reference/colour-profiles",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/dana-whitlock",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/ingrid-solberg",
+      "target": "notes/playbooks/colour-checks",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/kofi-mensah",
+      "target": "notes/reference/typeface-licences",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/kofi-mensah",
+      "target": "notes/reference/holiday-cover",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/kofi-mensah",
+      "target": "notes/playbooks/closing-a-project",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/marcus-oyelaran",
+      "target": "notes/playbooks/brand-guidelines",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/marcus-oyelaran",
+      "target": "notes/projects/marlowe-bakery-rebrand",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/sofia-lindqvist",
+      "target": "notes/playbooks/meeting-notes-format",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/sofia-lindqvist",
+      "target": "notes/playbooks/handoff-checklist",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/theo-brandt",
+      "target": "notes/playbooks/file-naming",
+      "kind": "mentions",
+      "weight": 1
+    },
+    {
+      "source": "night/jobs/broken-links",
+      "target": ".claude/skills/link-check/SKILL",
+      "kind": "uses",
+      "weight": 1
+    },
+    {
+      "source": "night/jobs/weekly-digest",
+      "target": ".claude/skills/weekly-digest/SKILL",
+      "kind": "uses",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/dana-whitlock",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/theo-brandt",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-23-studio-sync",
+      "target": "notes/team/kofi-mensah",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/team/dana-whitlock",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-11-30-studio-sync",
+      "target": "notes/team/kofi-mensah",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/dana-whitlock",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/theo-brandt",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-07-studio-sync",
+      "target": "notes/team/kofi-mensah",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-09-oakfield-kickoff",
+      "target": "notes/team/kofi-mensah",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/dana-whitlock",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/theo-brandt",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-14-studio-sync",
+      "target": "notes/team/kofi-mensah",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/team/dana-whitlock",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/meetings/2026-12-16-riverbend-proof-review",
+      "target": "notes/team/theo-brandt",
+      "kind": "attended_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/brand-guidelines",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/closing-a-project",
+      "target": "notes/team/kofi-mensah",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/colour-checks",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/colour-checks",
+      "target": "notes/reference/colour-profiles",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/customer-feedback",
+      "target": "notes/team/dana-whitlock",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/file-naming",
+      "target": "notes/team/theo-brandt",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/handoff-checklist",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/meeting-notes-format",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/meeting-notes-format",
+      "target": ".claude/skills/meeting-notes/SKILL",
+      "kind": "uses",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/print-proofing",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/project-kickoff",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/playbooks/project-kickoff",
+      "target": ".claude/skills/meeting-notes/SKILL",
+      "kind": "uses",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/fernhill-coop-website",
+      "target": "notes/team/theo-brandt",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/fernhill-coop-website",
+      "target": "notes/playbooks/file-naming",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/lakeside-museum-wayfinding",
+      "target": "notes/team/sofia-lindqvist",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/lakeside-museum-wayfinding",
+      "target": "notes/playbooks/brand-guidelines",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/marlowe-bakery-rebrand",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/marlowe-bakery-rebrand",
+      "target": "notes/playbooks/brand-guidelines",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/oakfield-market-signage",
+      "target": "notes/team/marcus-oyelaran",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/oakfield-market-signage",
+      "target": "notes/playbooks/brand-guidelines",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/oakfield-market-signage",
+      "target": "notes/playbooks/file-naming",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/team/ingrid-solberg",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/playbooks/print-proofing",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/projects/riverbend-library-report",
+      "target": "notes/reference/paper-stocks",
+      "kind": "related",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/archive-layout",
+      "target": "notes/team/theo-brandt",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/holiday-cover",
+      "target": "notes/team/kofi-mensah",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/reference/typeface-licences",
+      "target": "notes/team/kofi-mensah",
+      "kind": "owned_by",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/dana-whitlock",
+      "target": "dept:direction",
+      "kind": "in_dept",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/marcus-oyelaran",
+      "target": "dept:design",
+      "kind": "in_dept",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/ingrid-solberg",
+      "target": "dept:design",
+      "kind": "in_dept",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/sofia-lindqvist",
+      "target": "dept:delivery",
+      "kind": "in_dept",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/theo-brandt",
+      "target": "dept:delivery",
+      "kind": "in_dept",
+      "weight": 1
+    },
+    {
+      "source": "notes/team/kofi-mensah",
+      "target": "dept:operations",
+      "kind": "in_dept",
+      "weight": 1
+    }
+  ],
+  "meta": {
+    "counts": {
+      "nodes": 42,
+      "edges": 123,
+      "byType": {
+        "department": 4,
+        "skill": 3,
+        "job": 2,
+        "meeting": 6,
+        "playbook": 9,
+        "project": 5,
+        "reference": 7,
+        "person": 6
+      },
+      "byEdgeKind": {
+        "mentions": 59,
+        "uses": 4,
+        "attended_by": 29,
+        "owned_by": 17,
+        "related": 8,
+        "in_dept": 6
+      }
+    },
+    "unresolvedLinks": 1,
+    "generatedBy": "scripts/build-graph.mjs"
+  }
+}
