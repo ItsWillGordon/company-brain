@@ -1,0 +1,186 @@
+Notes from the build
+====================
+
+What was found and fixed while this was built, in the order it was found.
+Taken from the project's build reports. Everything about the company it was
+built for is cut.
+
+
+June 11, 2026
+-------------
+First full review of the repo as built.
+
+Night runner:
+
+- It pushed to main. The morning digest was committed and pushed straight to
+  main. Now the digest goes on its own branch with its own pull request, and
+  nothing in the script pushes to main.
+
+- It force-pushed. Two fallbacks used --force-with-lease when a branch already
+  existed. Removed. A refused push is logged as push-failed and a person
+  cleans up.
+
+- Two CLI flags were wrong. --cwd doesn't exist. The scoped Bash rules were
+  being passed to --tools, which only takes the list of built-in tools.
+
+- The kill switch was only checked before the pull. A teammate who pushed the
+  kill-switch file from another machine would not have stopped that night's
+  run. It is checked again after the pull.
+
+- bash 4 syntax. ${var,,} and declare -A crash under /bin/bash on macOS, which
+  is 3.2, and that is the shell launchd starts. Rewritten for 3.2.
+
+- Nothing checked a job's branch on the runner before pushing it.
+
+Gates:
+
+- Four copies of the protected-path list, in four files, had drifted apart.
+  One protected a file that didn't exist and did not protect CLAUDE.md. Its
+  enforcement notes also described a CI job that had never been written.
+
+- Two different pre-push hook setups were documented, pointing at two
+  different scripts.
+
+Config:
+
+- .gitignore ignored the repo's own templates. The .env.* line caught
+  .env.example, and *.local.* caught the example tool mapping. Negations added.
+
+Evals:
+
+- One eval case said it was seeded from a real thread. It wasn't. Relabelled
+  as synthetic.
+
+
+June 12, 2026
+-------------
+Tool audit on the build machine. Listed every tool the live session had and
+compared the names with the deny list. The audit found send-capable tools the
+deny list missed.
+
+A deny rule matches an exact tool name. A rule with the wrong name matches
+nothing and nothing says so. The check has to be redone on every machine.
+
+
+July 1, 2026
+------------
+Added the nightly turn budget: sum max_turns over the jobs due tonight, in
+priority order, and drop whatever doesn't fit before anything starts.
+
+Found on the way:
+
+- "${arr[@]}" on an empty array is an unbound-variable error under set -u in
+  bash 3.2. Fixed in bash 4.4, which macOS doesn't ship.
+
+- Run ids could collide between two runs on the same date.
+
+- The ledger wrote dates as YYYYMMDD where its reader expected YYYY-MM-DD.
+
+
+December 21, 2026
+-----------------
+Cutting this template out of the working repo, and writing tests that run the
+runner against a stand-in claude command and a local bare remote.
+
+First pass:
+
+- allowed_paths in a job file was never enforced. It was a line in the prompt.
+
+- The runner appended to the ledger while a job branch was checked out, so
+  the next job's commit swept the ledger file up. And the usage report was
+  written on main after the run, which left the tree dirty. The next night
+  would have refused to start.
+
+- graph.json carried the absolute path of the checkout in its meta block.
+  Removed, along with the timestamp, so rebuilding from the same notes gives
+  the same file.
+
+- The graph builder needed five npm packages. Rewritten on the Node standard
+  library, with its own small YAML-subset parser and a deterministic layout,
+  so a fresh clone runs with nothing to install.
+
+- Scripts decided whether they were the entry point by comparing paths. Under
+  a temp folder that is a symlink, the comparison failed and the planner
+  printed nothing. Found by the first runner test.
+
+Second pass, after two reviews broke the runner:
+
+- A job could switch off its own gate. It worked in the checkout, and the
+  gate, the hooks and the helper scripts all ran from that same folder. bash
+  also reads a script as it goes, so an edit to the runner mid-run would have
+  executed. The gate compared against local main, so a commit placed on local
+  main read as "no changes". Renaming a protected file into an allowed folder
+  passed, because the diff reported a rename and only looked at the new name.
+
+  Now each job gets a throwaway worktree made from the remote's main. The
+  runner copies its scripts out, locks the copy and restarts from it before
+  the first job. The gate runs from that copy, diffs against the remote's
+  main with renames off, and fails anything outside allowed_paths. A
+  fingerprint of the checkout, its refs, its git settings and the locked copy
+  is compared after every job.
+
+- Edit and Write were unscoped under acceptEdits. Each job now gets generated
+  settings: edits only inside its allowed paths, denied on every protected
+  path, and a short list of exact Bash commands.
+
+- The pre-push hook looked at the current branch's name. It now reads the
+  refs git hands it on stdin and checks the commits being pushed.
+
+- The Bash hook let bad JSON through and missed several ways of writing a
+  push to main. It now parses the command and blocks what it can't read.
+
+- A crash mid-run deleted the ledger with the temp folder, and the ledger
+  stored the tail of the model's output. Lines are written to a state folder
+  as they happen, and hold fixed phrases only.
+
+- The time limit stopped the claude process and left its children running.
+  The whole process group is stopped now.
+
+- The capability files were read by nothing. A resolver script reads them
+  now, and one skill uses it.
+
+- The link to the dashboard was described and not built. Built: a signer, a
+  publish script with a dry run, and one worked example tested in both repos.
+
+- The folder was renamed to night/ and the settings to NIGHT_*.
+
+Third pass, after a re-check broke the redesigned runner:
+
+- A job could plant a repository inside its worktree, with a setting that
+  names a program for git to run. The runner's own "git add" then ran it.
+  A .git folder anywhere in the worktree now fails the job before git looks,
+  and every git call the runner and the gate make switches those settings off.
+
+- git prints a file name with an accent in quotes and escapes. A protected
+  file named that way no longer matched its pattern. Names are read
+  NUL-separated now, in the gate and in the pre-push hook.
+
+- The fingerprint used a 32-bit checksum and left out ignored files, tags,
+  git's info folder and the contents of hooks. It is SHA-256 over all of
+  those now. A first version also hashed folder dates, which git changes on
+  its own, and stopped honest nights at random. Dates are out.
+
+- The runner pushed "HEAD", so a process the job left behind could add a
+  commit after the gate. It now notes the id of its own commit, has the gate
+  judge that id and pushes that id. A commit the job makes itself fails the
+  job, which also closes a commit-then-revert that hid a file in history.
+
+- The ledger and the digest were in folders named in the job's environment.
+  The environment no longer names them, both are hashed around each job, and
+  the dashboard secret is no longer passed to the job either.
+
+- The gate now refuses symlinks, nested repositories, .gitattributes and
+  .gitmodules. A job file whose allowed_paths takes in a protected path is
+  invalid.
+
+- The Bash hook's description claimed more than it did. It catches a few more
+  forms now, and the docs list what it catches and what it doesn't.
+
+- The whole of the runner's second stage sits in one function, so bash has
+  read it all before the first job starts.
+
+What it still cannot contain is written down in docs/security-model.md: a
+detached process, anything outside git's view, and a compromised runner user.
+
+Still to do: one supervised night against a live Claude login. The runner's
+Claude Code flags have not been run against one.
