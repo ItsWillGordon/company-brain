@@ -1,0 +1,26 @@
+# The studio's structure. Each department becomes a hub in the graph.
+# members are note names from notes/team/ (the file name without .md).
+# Edit this file when the structure changes. No code change is needed.
+
+departments:
+  - name: Direction
+    description: Runs the studio and approves what goes out
+    members:
+      - dana-whitlock
+
+  - name: Design
+    description: Identity, signage and illustration
+    members:
+      - marcus-oyelaran
+      - ingrid-solberg
+
+  - name: Delivery
+    description: Project management and website builds
+    members:
+      - sofia-lindqvist
+      - theo-brandt
+
+  - name: Operations
+    description: Licences, suppliers and the calendar
+    members:
+      - kofi-mensah
